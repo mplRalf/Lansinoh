@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Probenpaket für Apotheken | Lansinoh (Demo)</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #664EA4;
+    --primary-dark: #4F3A86;
+    --accent-bg: #F6F0E6;
+    --text: #373A36;
+    --text-muted: #5B5F5A;
+    --border: #DCD3C2;
+    --error: #CE1723;
+    --white: #FFFFFF;
+    --max: 1040px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text);
+    background: #F6F0E6;
+  }
+  img { max-width: 100%; }
+  a { color: var(--primary); }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+  section { padding: 56px 0; }
+
+  /* Kopfzeile */
+  header { border-bottom: 1px solid var(--border); padding: 18px 0; background: #F6F0E6; }
+  .brand { display: inline-block; text-decoration: none; }
+  .demo-tag { float: right; font-size: .85rem; color: var(--text-muted); margin-top: 6px; }
+  header .wrap::after { content: ""; display: block; clear: both; }
+
+  /* Hero */
+  .hero { background: #F6F0E6; padding: 64px 0; }
+  .hero h1 { font-family: "Source Serif 4", Georgia, serif; font-weight: 400; font-size: 2.4rem; line-height: 1.2; margin: 0 0 16px; color: var(--primary-dark); max-width: 720px; }
+  .hero p { font-size: 1.1rem; margin: 0 0 28px; max-width: 640px; color: var(--text); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 10px 26px; border-radius: 999px; border: 0;
+    background: var(--primary); color: var(--white);
+    font: inherit; font-weight: 600; font-size: 1rem; text-decoration: none; cursor: pointer;
+  }
+  .btn:hover { background: var(--primary-dark); }
+  .btn:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid #F2A900; outline-offset: 2px; }
+
+  /* Infobereich */
+  h2 { font-family: "Source Serif 4", Georgia, serif; font-weight: 400; font-size: 1.8rem; margin: 0 0 20px; color: var(--primary-dark); }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 20px; grid-template-columns: repeat(3, 1fr); counter-reset: step; }
+  .steps li { border-top: 2px solid var(--primary); padding-top: 14px; }
+  .steps .num { display: block; font-weight: 700; color: var(--primary); font-size: 1.1rem; margin-bottom: 4px; }
+  .topics { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 16px 0 0; }
+  .topics li { border: 1px solid #878DAB; border-radius: 999px; background: #FFFFFF; padding: 6px 16px; }
+  .note { margin-top: 28px; padding: 18px 20px; border-left: 4px solid var(--primary); background: #FFFFFF; border-radius: 8px; font-size: .98rem; }
+  .note p { margin: 0 0 8px; }
+  .note p:last-child { margin: 0; }
+
+  /* Formular */
+  .form-section { background: #F6F0E6; border-top: 1px solid var(--border); }
+  .form-card { background: var(--white); border: 0; border-radius: 12px; padding: 28px; max-width: 640px; }
+  .field { margin-bottom: 18px; }
+  .field label { display: block; font-weight: 600; margin-bottom: 6px; }
+  .field .req { color: var(--error); }
+  .field input, .field select {
+    width: 100%; max-width: 420px; min-height: 44px; padding: 10px 12px;
+    font: inherit; font-size: 16px; color: var(--text);
+    border: 1px solid #878DAB; border-radius: 6px; background: var(--white);
+  }
+  .field.invalid input, .field.invalid select { border-color: var(--error); }
+  .error-msg { display: none; color: var(--error); font-size: .92rem; margin-top: 4px; }
+  .field.invalid .error-msg { display: block; }
+  .group-title { font-weight: 700; margin: 26px 0 12px; font-size: 1.1rem; color: var(--primary-dark); }
+  .question { margin: 22px 0 8px; }
+  .privacy { font-size: .92rem; color: var(--text-muted); margin: 22px 0 18px; }
+  .submit-btn { width: 100%; max-width: 420px; }
+  .confirm { display: none; padding: 20px; border: 2px solid var(--primary); border-radius: 12px; background: #F6F0E6; }
+  .confirm.show { display: block; }
+  .confirm strong { display: block; margin-bottom: 6px; font-size: 1.15rem; color: var(--primary-dark); }
+
+  /* Fußzeile */
+  footer { border-top: 1px solid var(--border); padding: 24px 0; font-size: .9rem; color: var(--text-muted); background: #F6F0E6; }
+
+  /* Smartphone */
+  @media (max-width: 760px) {
+    section { padding: 40px 0; }
+    .hero { padding: 44px 0; }
+    .hero h1 { font-size: 1.8rem; }
+    .steps { grid-template-columns: 1fr; }
+    .demo-tag { float: none; display: block; margin: 6px 0 0; }
+    .form-card { padding: 20px; }
+    .btn { width: 100%; }
+    .hero .btn { width: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" id="top"><img src="data:image/webp;base64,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" alt="Lansinoh" height="30" width="196" style="display:block;height:30px;width:auto"></a>
+    <span class="demo-tag">Demoseite</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Probenpaket für Ihre Apotheke</h1>
+      <p>Ein kostenloses Probenpaket mit ausgewählten Produkten für Wochenbett und Stillzeit, das Sie in Ihre Beratung einbinden können.</p>
+      <a class="btn" href="#anfrage">Probenpaket anfragen</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>So funktioniert es</h2>
+      <ol class="steps">
+        <li><span class="num">1</span>Formular vollständig ausfüllen. Pflichtfelder sind mit * gekennzeichnet.</li>
+        <li><span class="num">2</span>Anfrage absenden.</li>
+        <li><span class="num">3</span>Nach Prüfung erhalten Sie ein Probenpaket für Ihre Apotheke.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2>Informationen für Ihre Beratung</h2>
+      <p>Neben den Produktmustern stehen digitale Produktinformationen zu folgenden Themen bereit:</p>
+      <ul class="topics">
+        <li>Schwangerschaft</li>
+        <li>Wochenbett</li>
+        <li>Stillen</li>
+        <li>Erste Zeit mit dem Baby</li>
+      </ul>
+      <p style="margin-top:18px"><a href="#" aria-disabled="true">Digitale Produktinformationen (Platzhalter-Link)</a></p>
+      <div class="note">
+        <p><strong>Hinweis:</strong> Wir bearbeiten Ihre Anfrage zeitnah. Ein Anspruch auf Zusendung der Proben besteht nicht. Wir behalten uns vor, Angaben zu prüfen und in Einzelfällen keine Sendung zu veranlassen.</p>
+        <p>Das Angebot gilt nur, solange der Vorrat reicht.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-section" id="anfrage">
+    <div class="wrap">
+      <h2>Probenpaket anfragen</h2>
+      <div class="form-card">
+        <form id="anfrage-form" novalidate>
+          <div class="field" data-field>
+            <label for="apotheke">Name der Apotheke <span class="req">*</span></label>
+            <input id="apotheke" name="apotheke" type="text" autocomplete="organization" required>
+            <div class="error-msg">Bitte geben Sie den Namen der Apotheke an.</div>
+          </div>
+          <div class="field" data-field>
+            <label for="strasse">Straße und Hausnummer <span class="req">*</span></label>
+            <input id="strasse" name="strasse" type="text" autocomplete="street-address" required>
+            <div class="error-msg">Bitte geben Sie Straße und Hausnummer an.</div>
+          </div>
+          <div class="field" data-field>
+            <label for="plz">PLZ <span class="req">*</span></label>
+            <input id="plz" name="plz" type="text" inputmode="numeric" autocomplete="postal-code" required>
+            <div class="error-msg">Bitte geben Sie die PLZ an.</div>
+          </div>
+          <div class="field" data-field>
+            <label for="ort">Ort <span class="req">*</span></label>
+            <input id="ort" name="ort" type="text" autocomplete="address-level2" required>
+            <div class="error-msg">Bitte geben Sie den Ort an.</div>
+          </div>
+          <div class="field" data-field>
+            <label for="email">E-Mail-Adresse Apotheke <span class="req">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+            <div class="error-msg">Bitte geben Sie eine gültige E-Mail-Adresse an.</div>
+          </div>
+
+          <div class="group-title">Ansprechpartner in Ihrer Apotheke</div>
+          <div class="field" data-field>
+            <label for="vorname">Vorname <span class="req">*</span></label>
+            <input id="vorname" name="vorname" type="text" autocomplete="given-name" required>
+            <div class="error-msg">Bitte geben Sie den Vornamen an.</div>
+          </div>
+          <div class="field" data-field>
+            <label for="nachname">Name <span class="req">*</span></label>
+            <input id="nachname" name="nachname" type="text" autocomplete="family-name" required>
+            <div class="error-msg">Bitte geben Sie den Namen an.</div>
+          </div>
+
+          <p class="question">Ja, ich möchte regelmäßig (ca. 4 Mal im Jahr) zusätzliche Fachinformationen per E-Mail erhalten.</p>
+          <div class="field">
+            <label for="fachinfo">Fachinformation per Mail</label>
+            <select id="fachinfo" name="fachinfo">
+              <option value="">Bitte wählen</option>
+              <option value="platzhalter">[Auswahlwert aus Vorbild ergänzen]</option>
+            </select>
+          </div>
+
+          <p class="privacy">Mit dem Absenden stimmen Sie der Verarbeitung Ihrer Angaben gemäß <a href="#" aria-disabled="true">Datenschutzerklärung (Platzhalter-Link)</a> zu.</p>
+
+          <button class="btn submit-btn" type="submit">Absenden</button>
+        </form>
+
+        <div class="confirm" id="confirm" role="status" aria-live="polite" tabindex="-1">
+          <strong>Demo: Anfrage simuliert</strong>
+          <p style="margin:0">Vielen Dank für Ihre Anfrage. In dieser Demo werden keine Daten gespeichert und keine E-Mails versendet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Dies ist eine Demoseite der mpl Software GmbH. Es handelt sich hierbei nicht um eine echte Website von Lansinoh.
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var form = document.getElementById('anfrage-form');
+    var confirmBox = document.getElementById('confirm');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var valid = true;
+      var firstInvalid = null;
+
+      form.querySelectorAll('[data-field]').forEach(function (field) {
+        var input = field.querySelector('input');
+        var value = input.value.trim();
+        var ok = value !== '';
+        if (ok && input.type === 'email') {
+          ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+        }
+        field.classList.toggle('invalid', !ok);
+        input.setAttribute('aria-invalid', String(!ok));
+        if (!ok) {
+          valid = false;
+          if (!firstInvalid) firstInvalid = input;
+        }
+      });
+
+      if (!valid) {
+        firstInvalid.focus();
+        confirmBox.classList.remove('show');
+        return;
+      }
+
+      form.hidden = false;
+      confirmBox.classList.add('show');
+      confirmBox.focus();
+    });
+
+    form.querySelectorAll('input').forEach(function (input) {
+      input.addEventListener('input', function () {
+        var field = input.closest('[data-field]');
+        if (field && input.value.trim() !== '') field.classList.remove('invalid');
+      });
+    });
+
+    document.querySelectorAll('a[aria-disabled="true"]').forEach(function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); });
+    });
+  })();
+</script>
+</body>
+</html>
