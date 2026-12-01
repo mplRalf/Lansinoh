@@ -67,7 +67,7 @@
 
   /* Formular */
   .form-section { background: #F6F0E6; border-top: 1px solid var(--border); }
-  .form-card { background: var(--white); border: 0; border-radius: 12px; padding: 28px; max-width: 640px; }
+  .form-card { background: var(--white); border: 0; border-radius: 12px; padding: 0; max-width: 640px; overflow: hidden; }
   .field { margin-bottom: 18px; }
   .field label { display: block; font-weight: 600; margin-bottom: 6px; }
   .field .req { color: var(--error); }
@@ -86,6 +86,8 @@
   .confirm { display: none; padding: 20px; border: 2px solid var(--primary); border-radius: 12px; background: #F6F0E6; }
   .confirm.show { display: block; }
   .confirm strong { display: block; margin-bottom: 6px; font-size: 1.15rem; color: var(--primary-dark); }
+
+  .smartwe-frame { display: block; width: 100%; min-height: 760px; border: 0; }
 
   /* Fußzeile */
   footer { border-top: 1px solid var(--border); padding: 24px 0; font-size: .9rem; color: var(--text-muted); background: #F6F0E6; }
@@ -158,63 +160,9 @@
     <div class="wrap">
       <h2>Probenpaket anfragen</h2>
       <div class="form-card">
-        <form id="anfrage-form" novalidate>
-          <div class="field" data-field>
-            <label for="apotheke">Name der Apotheke <span class="req">*</span></label>
-            <input id="apotheke" name="apotheke" type="text" autocomplete="organization" required>
-            <div class="error-msg">Bitte geben Sie den Namen der Apotheke an.</div>
-          </div>
-          <div class="field" data-field>
-            <label for="strasse">Straße und Hausnummer <span class="req">*</span></label>
-            <input id="strasse" name="strasse" type="text" autocomplete="street-address" required>
-            <div class="error-msg">Bitte geben Sie Straße und Hausnummer an.</div>
-          </div>
-          <div class="field" data-field>
-            <label for="plz">PLZ <span class="req">*</span></label>
-            <input id="plz" name="plz" type="text" inputmode="numeric" autocomplete="postal-code" required>
-            <div class="error-msg">Bitte geben Sie die PLZ an.</div>
-          </div>
-          <div class="field" data-field>
-            <label for="ort">Ort <span class="req">*</span></label>
-            <input id="ort" name="ort" type="text" autocomplete="address-level2" required>
-            <div class="error-msg">Bitte geben Sie den Ort an.</div>
-          </div>
-          <div class="field" data-field>
-            <label for="email">E-Mail-Adresse Apotheke <span class="req">*</span></label>
-            <input id="email" name="email" type="email" autocomplete="email" required>
-            <div class="error-msg">Bitte geben Sie eine gültige E-Mail-Adresse an.</div>
-          </div>
-
-          <div class="group-title">Ansprechpartner in Ihrer Apotheke</div>
-          <div class="field" data-field>
-            <label for="vorname">Vorname <span class="req">*</span></label>
-            <input id="vorname" name="vorname" type="text" autocomplete="given-name" required>
-            <div class="error-msg">Bitte geben Sie den Vornamen an.</div>
-          </div>
-          <div class="field" data-field>
-            <label for="nachname">Name <span class="req">*</span></label>
-            <input id="nachname" name="nachname" type="text" autocomplete="family-name" required>
-            <div class="error-msg">Bitte geben Sie den Namen an.</div>
-          </div>
-
-          <p class="question">Ja, ich möchte regelmäßig (ca. 4 Mal im Jahr) zusätzliche Fachinformationen per E-Mail erhalten.</p>
-          <div class="field">
-            <label for="fachinfo">Fachinformation per Mail</label>
-            <select id="fachinfo" name="fachinfo">
-              <option value="">Bitte wählen</option>
-              <option value="platzhalter">[Auswahlwert aus Vorbild ergänzen]</option>
-            </select>
-          </div>
-
-          <p class="privacy">Mit dem Absenden stimmen Sie der Verarbeitung Ihrer Angaben gemäß <a href="#" aria-disabled="true">Datenschutzerklärung (Platzhalter-Link)</a> zu.</p>
-
-          <button class="btn submit-btn" type="submit">Absenden</button>
-        </form>
-
-        <div class="confirm" id="confirm" role="status" aria-live="polite" tabindex="-1">
-          <strong>Demo: Anfrage simuliert</strong>
-          <p style="margin:0">Vielen Dank für Ihre Anfrage. In dieser Demo werden keine Daten gespeichert und keine E-Mails versendet.</p>
-        </div>
+        <iframe class="smartwe-frame" frameborder="0" scrolling="auto"
+          src="https://login.smartwe.de:443/SmartWe/onlineforms?onlineforms_regid=C683562C91AD39229412EDE1624EA056&onlineForms_formguid=64D268BF924136EF9F6EE06A170DB300"
+          name="CASSoftwareAG" title="Probenpaket-Anfrage" loading="lazy"></iframe>
       </div>
     </div>
   </section>
@@ -226,53 +174,5 @@
   </div>
 </footer>
 
-<script>
-  (function () {
-    var form = document.getElementById('anfrage-form');
-    var confirmBox = document.getElementById('confirm');
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var valid = true;
-      var firstInvalid = null;
-
-      form.querySelectorAll('[data-field]').forEach(function (field) {
-        var input = field.querySelector('input');
-        var value = input.value.trim();
-        var ok = value !== '';
-        if (ok && input.type === 'email') {
-          ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-        }
-        field.classList.toggle('invalid', !ok);
-        input.setAttribute('aria-invalid', String(!ok));
-        if (!ok) {
-          valid = false;
-          if (!firstInvalid) firstInvalid = input;
-        }
-      });
-
-      if (!valid) {
-        firstInvalid.focus();
-        confirmBox.classList.remove('show');
-        return;
-      }
-
-      form.hidden = false;
-      confirmBox.classList.add('show');
-      confirmBox.focus();
-    });
-
-    form.querySelectorAll('input').forEach(function (input) {
-      input.addEventListener('input', function () {
-        var field = input.closest('[data-field]');
-        if (field && input.value.trim() !== '') field.classList.remove('invalid');
-      });
-    });
-
-    document.querySelectorAll('a[aria-disabled="true"]').forEach(function (a) {
-      a.addEventListener('click', function (e) { e.preventDefault(); });
-    });
-  })();
-</script>
 </body>
 </html>
